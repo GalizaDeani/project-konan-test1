@@ -137,7 +137,7 @@
 
         <!-- RIGHT -->
         <div class="card-right">
-            <img src="{{ asset('images/logo.png') }}" alt="Logo KONAN">
+            <img src="{{ asset('images/logo-bps.png') }}" alt="Logo-bps">
         </div>
 
     </div>

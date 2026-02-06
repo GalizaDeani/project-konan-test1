@@ -106,8 +106,8 @@
 <div class="register-container">
     <div class="register-card">
 
-        <div class="logo">
-            <img src="{{ asset('images/logo.png') }}" alt="Logo KONAN">
+        <div class="logo-bps">
+            <img src="{{ asset('images/logo-bps.png') }}" alt="Logo-bps">
         </div>
 
         <h1>Create an account</h1>
