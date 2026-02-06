@@ -1,120 +1,12 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Create Account | KONAN</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+@extends('layouts.login&register')
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, sans-serif;
-        }
+@section('title', 'Create Account | KONAN')
 
-        body {
-            min-height: 100vh;
-            background: #f4f6f8;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .register-container {
-            width: 100%;
-            max-width: 420px;
-            padding: 20px;
-        }
-
-        /* CARD — SAMA PERSIS LOGIN */
-        .register-card {
-            background: #ffffff;
-            padding: 40px 30px;
-            border-radius: 18px;
-            border: 1px solid #e5e7eb;
-            box-shadow: 0 12px 30px rgba(0,0,0,0.08);
-            text-align: center;
-        }
-
-        .logo-bps img {
-            width: 42px;
-            margin-bottom: 15px;
-        }
-
-        h1 {
-            font-size: 26px;
-            color: #111827;
-            margin-bottom: 6px;
-        }
-
-        .subtitle {
-            font-size: 14px;
-            color: #6b7280;
-            margin-bottom: 30px;
-        }
-
-        label {
-            display: block;
-            text-align: left;
-            font-size: 14px;
-            margin-bottom: 6px;
-            color: #374151;
-            font-weight: 500;
-        }
-
-        input {
-            width: 100%;
-            padding: 14px;
-            border-radius: 10px;
-            border: 2px solid #e5e7eb;
-            outline: none;
-            font-size: 14px;
-            margin-bottom: 18px;
-            transition: 0.2s;
-        }
-
-        input:focus {
-            border-color: #ff7a00;
-        }
-
-        .btn-register {
-            width: 100%;
-            padding: 14px;
-            background: #ff7a00;
-            border: none;
-            border-radius: 12px;
-            color: white;
-            font-size: 16px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: 0.3s;
-        }
-
-        .btn-register:hover {
-            background: #e96c00;
-        }
-
-        .login-link {
-            margin-top: 25px;
-            font-size: 14px;
-            color: #6b7280;
-        }
-
-        .login-link a {
-            color: #ff7a00;
-            text-decoration: none;
-            font-weight: 600;
-        }
-    </style>
-</head>
-<body>
-
-<div class="register-container">
-    <div class="register-card">
+@section('content')
+    <div class="login-card">
 
         <div class="logo-bps">
-            <img src="{{ asset('images/logo-bps.png') }}" alt="Logo BPS">
+            <img src="{{ asset('img/logo-bps.png') }}" alt="Logo BPS" onerror="this.style.display='none'">
         </div>
 
         <h1>Create an account</h1>
@@ -122,34 +14,38 @@
             Enter your details below to create your account
         </p>
 
-        <!-- LOGIC TIDAK DIUBAH -->
-        <form method="POST" action="/register">
+        <form method="POST" action="{{ route('register') }}">
             @csrf
 
             <label>Name</label>
-            <input type="text" name="name" placeholder="Your name" required>
+            <input type="text" name="name" placeholder="Your name" value="{{ old('name') }}" required autofocus>
+            @error('name')
+                <span class="text-danger">{{ $message }}</span>
+            @enderror
 
             <label>Email address</label>
-            <input type="email" name="email" placeholder="email@example.com" required>
+            <input type="email" name="email" placeholder="email@example.com" value="{{ old('email') }}" required>
+            @error('email')
+                <span class="text-danger">{{ $message }}</span>
+            @enderror
 
             <label>Password</label>
             <input type="password" name="password" placeholder="Password" required>
+            @error('password')
+                <span class="text-danger">{{ $message }}</span>
+            @enderror
 
             <label>Confirm password</label>
             <input type="password" name="password_confirmation" placeholder="Confirm password" required>
-
-            <button type="submit" class="btn-register">
-                Create account
+            
+            <button type="submit" class="btn-login"> Create account
             </button>
         </form>
 
-        <div class="login-link">
+        <div class="login-link" style="margin-top: 25px;">
             Already have an account?
-            <a href="/login">Log in</a>
+            <a href="{{ route('login') }}" style="color: #ff7a00; text-decoration: none; font-weight: 600;">Log in</a>
         </div>
 
     </div>
-</div>
-
-</body>
-</html>
+@endsection
