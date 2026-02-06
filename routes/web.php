@@ -17,4 +17,3 @@ Route::get('/register', function () {
 Route::post('/register', function () {
     return redirect('/login');
 });
-

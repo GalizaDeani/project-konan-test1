@@ -15,7 +15,7 @@
 
         body {
             min-height: 100vh;
-            background: #ffffff;
+            background: #f4f6f8;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -27,12 +27,18 @@
             padding: 20px;
         }
 
+        /* CARD — SAMA PERSIS LOGIN */
         .register-card {
+            background: #ffffff;
+            padding: 40px 30px;
+            border-radius: 18px;
+            border: 1px solid #e5e7eb;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.08);
             text-align: center;
         }
 
-        .logo img {
-            width: 40px;
+        .logo-bps img {
+            width: 42px;
             margin-bottom: 15px;
         }
 
@@ -65,6 +71,7 @@
             outline: none;
             font-size: 14px;
             margin-bottom: 18px;
+            transition: 0.2s;
         }
 
         input:focus {
@@ -107,7 +114,7 @@
     <div class="register-card">
 
         <div class="logo-bps">
-            <img src="{{ asset('images/logo-bps.png') }}" alt="Logo-bps">
+            <img src="{{ asset('images/logo-bps.png') }}" alt="Logo BPS">
         </div>
 
         <h1>Create an account</h1>
@@ -115,6 +122,7 @@
             Enter your details below to create your account
         </p>
 
+        <!-- LOGIC TIDAK DIUBAH -->
         <form method="POST" action="/register">
             @csrf
 
