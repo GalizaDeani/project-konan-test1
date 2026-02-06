@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Create Account | KONAN</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .register-container {
+            width: 100%;
+            max-width: 420px;
+            padding: 20px;
+        }
+
+        .register-card {
+            text-align: center;
+        }
+
+        .logo img {
+            width: 40px;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            font-size: 26px;
+            color: #111827;
+            margin-bottom: 6px;
+        }
+
+        .subtitle {
+            font-size: 14px;
+            color: #6b7280;
+            margin-bottom: 30px;
+        }
+
+        label {
+            display: block;
+            text-align: left;
+            font-size: 14px;
+            margin-bottom: 6px;
+            color: #374151;
+            font-weight: 500;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            border-radius: 10px;
+            border: 2px solid #e5e7eb;
+            outline: none;
+            font-size: 14px;
+            margin-bottom: 18px;
+        }
+
+        input:focus {
+            border-color: #ff7a00;
+        }
+
+        .btn-register {
+            width: 100%;
+            padding: 14px;
+            background: #ff7a00;
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-register:hover {
+            background: #e96c00;
+        }
+
+        .login-link {
+            margin-top: 25px;
+            font-size: 14px;
+            color: #6b7280;
+        }
+
+        .login-link a {
+            color: #ff7a00;
+            text-decoration: none;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+<div class="register-container">
+    <div class="register-card">
+
+        <div class="logo">
+            <img src="{{ asset('images/logo.png') }}" alt="Logo KONAN">
+        </div>
+
+        <h1>Create an account</h1>
+        <p class="subtitle">
+            Enter your details below to create your account
+        </p>
+
+        <form method="POST" action="/register">
+            @csrf
+
+            <label>Name</label>
+            <input type="text" name="name" placeholder="Your name" required>
+
+            <label>Email address</label>
+            <input type="email" name="email" placeholder="email@example.com" required>
+
+            <label>Password</label>
+            <input type="password" name="password" placeholder="Password" required>
+
+            <label>Confirm password</label>
+            <input type="password" name="password_confirmation" placeholder="Confirm password" required>
+
+            <button type="submit" class="btn-register">
+                Create account
+            </button>
+        </form>
+
+        <div class="login-link">
+            Already have an account?
+            <a href="/login">Log in</a>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>
