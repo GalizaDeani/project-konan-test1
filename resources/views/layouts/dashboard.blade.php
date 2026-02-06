@@ -49,7 +49,7 @@
                 <i class="bi bi-house-door"></i> Dashboard
             </a>
             
-            <a href="#" class="menu-item"><i class="bi bi-people"></i> Kelola Pengguna</a>
+            <a href="/kelola-pengguna" class="menu-item"><i class="bi bi-people"></i> Kelola Pengguna</a>
             <a href="#" class="menu-item"><i class="bi bi-pen"></i> Penandatanganan</a>
             <a href="#" class="menu-item"><i class="bi bi-envelope"></i> DIPA</a>
             <a href="#" class="menu-item"><i class="bi bi-folder"></i> Kelola Template</a>

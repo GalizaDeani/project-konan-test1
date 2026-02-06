@@ -78,3 +78,18 @@ Route::post('/logout', function (Request $request) {
 Route::get('/dashboard', function () {
     return view('dashboard');
 })->middleware('auth')->name('dashboard');
+
+// ====================================================
+// 4. KELOLA PENGGUNA (Tanpa Controller)
+// ====================================================
+
+Route::get('/kelola-pengguna', function () {
+    $users = User::all();
+    return view('kelola-pengguna', compact('users'));
+})->middleware('auth')->name('kelola-pengguna');
+
+Route::delete('/kelola-pengguna/{id}', function ($id) {
+    User::findOrFail($id)->delete();
+    return back()->with('success', 'User berhasil dihapus');
+})->middleware('auth');
+
