@@ -94,11 +94,11 @@
             </div>
             <div class="form-group">
                 <label>Alamat Email</label>
-                <input type="email" name="email" class="form-control" required placeholder="user@bps.go.id">
+                <input type="email" name="email" class="form-control" required placeholder="User@gmail.com">
             </div>
             <div class="form-group">
                 <label>Password</label>
-                <input type="password" name="password" class="form-control" required placeholder="Min. 6 karakter">
+                <input type="password" name="password" class="form-control" required placeholder="Min. 8 karakter">
             </div>
             <div class="form-group">
                 <label>Role</label>
