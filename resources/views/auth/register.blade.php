@@ -7,50 +7,32 @@
 <style>
     .password-input-wrapper {
         position: relative;
-        margin-bottom: 18px; /* Jarak antar input */
+        margin-bottom: 18px;
     }
 
-    /* Padding kanan agar teks tidak tertutup ikon mata */
     .password-input-wrapper input {
-        padding-right: 52px;
-        margin-bottom: 0 !important; /* Reset margin input karena dibungkus wrapper */
+        padding-right: 45px;
+        margin-bottom: 0 !important;
     }
 
     .toggle-password {
         position: absolute;
-        right: 10px;
+        right: 15px;
         top: 50%;
         transform: translateY(-50%);
-        width: 34px;
-        height: 34px;
-        
-        /* --- PERUBAHAN 1: GANTI NONE MENJADI FLEX --- */
-        display: flex; /* Agar ikon SELALU MUNCUL */
-        
-        align-items: center;
-        justify-content: center;
+        width: 20px;
+        height: 20px;
         cursor: pointer;
-        border-radius: 50%;
-        transition: background-color 0.2s ease, transform 0.15s ease;
+        opacity: 0.7;
+        transition: opacity 0.2s;
+        display: none; /* default hidden */
         z-index: 10;
     }
 
     .toggle-password:hover {
-        background-color: rgba(148, 163, 184, 0.15);
+        opacity: 1;
     }
 
-    .toggle-password:active {
-        transform: translateY(-50%) scale(0.95);
-    }
-
-    .toggle-password img {
-        width: 20px;
-        height: 20px;
-        pointer-events: none;
-        opacity: 0.85;
-    }
-
-    /* Style untuk pesan error teks */
     .error-text {
         color: #dc2626; 
         font-size: 0.85rem; 
@@ -95,7 +77,7 @@
             <div class="error-text">{{ $message }}</div>
         @enderror
 
-        {{-- === PASSWORD === --}}
+        {{-- PASSWORD --}}
         <label>Password</label>
         <div class="password-input-wrapper">
             <input type="password"
@@ -105,25 +87,27 @@
                    required
                    style="@error('password') border-color: #dc2626; background-color: #fef2f2; @enderror">
 
-            <span class="toggle-password" id="togglePassword1">
-                <img src="{{ asset('images/eye-off.png') }}" id="eye1">
-            </span>
+            <img src="{{ asset('images/eye-off.png') }}"
+                 id="eye1"
+                 class="toggle-password">
         </div>
         
         @error('password')
             <div class="error-text">{{ $message }}</div>
         @enderror
 
-        {{-- === CONFIRM PASSWORD === --}}
+        {{-- CONFIRM PASSWORD --}}
         <label>Konfirmasi password</label>
         <div class="password-input-wrapper">
             <input type="password"
                    id="password_confirmation"
                    name="password_confirmation"
                    placeholder="Konfirmasi Password"
-                   required> <span class="toggle-password" id="togglePassword2">
-                <img src="{{ asset('images/eye-off.png') }}" id="eye2">
-            </span>
+                   required>
+
+            <img src="{{ asset('images/eye-off.png') }}"
+                 id="eye2"
+                 class="toggle-password">
         </div>
 
         <button type="submit" class="btn-login" style="margin-top:25px;">
@@ -139,33 +123,42 @@
 </div>
 
 <script>
-    // Fungsi reusable untuk toggle password
-    function initPasswordToggle(inputId, toggleId, eyeId) {
-        const input  = document.getElementById(inputId);
-        const toggle = document.getElementById(toggleId);
-        const eye    = document.getElementById(eyeId);
-        
-        const iconEyeOpen = "{{ asset('images/eye.png') }}";
-        const iconEyeClosed = "{{ asset('images/eye-off.png') }}";
+document.addEventListener("DOMContentLoaded", function () {
 
-        // --- PERUBAHAN 2: HAPUS LOGIC INPUT EVENT --- 
-        // Logic 'input.addEventListener' dihapus agar ikon tidak hilang saat dihapus teksnya.
+    const iconEyeOpen = "{{ asset('images/eye.png') }}";
+    const iconEyeClosed = "{{ asset('images/eye-off.png') }}";
 
-        // Logic saat ikon diklik (Toggle)
-        toggle.addEventListener('click', () => {
-            if (input.type === 'password') {
-                input.type = 'text';
+    function setupPasswordField(inputId, eyeId) {
+        const input = document.getElementById(inputId);
+        const eye = document.getElementById(eyeId);
+
+        // Saat mengetik
+        input.addEventListener("input", function () {
+            if (input.value.length > 0) {
+                eye.style.display = "block";
+            } else {
+                eye.style.display = "none";
+                input.type = "password";
+                eye.src = iconEyeClosed;
+            }
+        });
+
+        // Saat klik ikon
+        eye.addEventListener("click", function () {
+            if (input.type === "password") {
+                input.type = "text";
                 eye.src = iconEyeOpen;
             } else {
-                input.type = 'password';
+                input.type = "password";
                 eye.src = iconEyeClosed;
             }
         });
     }
 
-    // Inisialisasi
-    initPasswordToggle('password', 'togglePassword1', 'eye1');
-    initPasswordToggle('password_confirmation', 'togglePassword2', 'eye2');
+    setupPasswordField("password", "eye1");
+    setupPasswordField("password_confirmation", "eye2");
+
+});
 </script>
 
 @endsection

@@ -3,6 +3,11 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController; // Panggil Controller Baru
 use App\Http\Controllers\Admin\KelolaPenggunaController;
+use App\Http\Controllers\Admin\PenandatanganController; // <-- TAMBAHAN: Import Controller Penandatangan
+
+// Pindahkan pemanggilan Controller Forgot Password ke atas
+use App\Http\Controllers\Auth\PasswordResetLinkController;
+use App\Http\Controllers\Auth\NewPasswordController;
 
 // 1. HALAMAN DEPAN
 Route::get('/', function () {
@@ -11,6 +16,7 @@ Route::get('/', function () {
 
 // 2. AUTHENTICATION (Sudah Rapi Pakai Controller)
 Route::controller(AuthController::class)->group(function () {
+
     // Login
     Route::get('/login', 'showLogin')->name('login');
     Route::post('/login', 'login');
@@ -23,7 +29,35 @@ Route::controller(AuthController::class)->group(function () {
     Route::post('/logout', 'logout')->name('logout');
 });
 
-// 3. AREA MEMBER (Harus Login)
+
+/*
+|--------------------------------------------------------------------------
+| FORGOT PASSWORD
+|--------------------------------------------------------------------------
+*/
+
+// halaman input email reset password
+Route::get('/forgot-password', [PasswordResetLinkController::class, 'create'])
+        ->name('password.request');
+
+// submit email reset
+Route::post('/forgot-password', [PasswordResetLinkController::class, 'store'])
+        ->name('password.email');
+
+// halaman reset password dari email
+Route::get('/reset-password/{token}', [NewPasswordController::class, 'create'])
+        ->name('password.reset');
+
+// submit password baru
+Route::post('/reset-password', [NewPasswordController::class, 'store'])
+        ->name('password.update');
+
+
+/*
+|--------------------------------------------------------------------------
+| AREA MEMBER (Harus Login)
+|--------------------------------------------------------------------------
+*/
 Route::middleware(['auth'])->group(function () {
     
     // Dashboard
@@ -31,15 +65,22 @@ Route::middleware(['auth'])->group(function () {
         return view('dashboard');
     })->name('dashboard');
 
-    // 4. KHUSUS ADMIN
+    // ==========================================
+    // KHUSUS ADMIN
+    // ==========================================
     Route::middleware(['is_admin'])->group(function () {
         
+        // 1. Kelola Pengguna
         Route::controller(KelolaPenggunaController::class)->group(function () {
             Route::get('/kelola-pengguna', 'index')->name('kelola-pengguna');
             Route::post('/kelola-pengguna', 'store')->name('kelola-pengguna.store');
             Route::put('/kelola-pengguna/{id}', 'update')->name('kelola-pengguna.update');
             Route::delete('/kelola-pengguna/{id}', 'destroy')->name('kelola-pengguna.destroy');
         });
+
+        // 2. Kelola Penandatangan (TAMBAHAN BARU)
+        // Pakai Route::resource agar otomatis membuat rute index, create, store, edit, update, destroy
+        Route::resource('penandatangan', PenandatanganController::class);
 
     });
 

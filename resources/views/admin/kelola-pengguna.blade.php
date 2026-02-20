@@ -4,49 +4,46 @@
 
 {{-- 1. CSS DIPISAH AGAR RAPI --}}
 <style>
-    /* --- Layout & Typography --- */
     .page-container { padding: 24px; max-width: 100%; }
     .page-title { font-size: 28px; font-weight: 700; color: #111827; margin-bottom: 6px; }
     .page-subtitle { color: #6b7280; margin-bottom: 24px; }
-    
-    /* --- Alerts --- */
+
     .alert { padding: 12px 16px; border-radius: 8px; font-size: 14px; margin-bottom: 20px; border: 1px solid transparent; }
     .alert-success { background: #dcfce7; color: #166534; border-color: #bbf7d0; }
     .alert-danger { background: #fee2e2; color: #991b1b; border-color: #fecaca; }
-    
-    /* --- Forms & Inputs --- */
+
     .form-card { background: #ffffff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 20px; margin-bottom: 30px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
     .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; align-items: end; }
     .form-group label { display: block; font-size: 13px; font-weight: 600; color: #4b5563; margin-bottom: 5px; }
     .form-control { width: 100%; padding: 8px 12px; border: 1px solid #d1d5db; border-radius: 6px; outline: none; transition: 0.2s; }
-    .form-control:focus { border-color: #2563eb; ring: 2px solid rgba(37, 99, 235, 0.1); }
-    
-    /* --- Buttons --- */
+    .form-control:focus { border-color: #2563eb; }
+
     .btn { padding: 9px 15px; border-radius: 6px; font-weight: 600; cursor: pointer; border: none; font-size: 13px; transition: 0.2s; }
     .btn-primary { background-color: #2563eb; color: white; width: 100%; }
     .btn-primary:hover { background-color: #1d4ed8; }
     .btn-secondary { background: #f3f4f6; color: #374151; border: 1px solid #d1d5db; }
     .btn-danger { background: #ef4444; color: white; }
-    
-    /* --- Search Bar --- */
+
     .search-wrapper { margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
     .search-box { position: relative; width: 100%; max-width: 400px; }
-    .search-icon { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: #9ca3af; }
+    .search-icon { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); }
     .search-input { padding-left: 40px; }
 
-    /* --- Table --- */
+    .icon-img {
+        width: 16px;
+        height: 16px;
+    }
+
     .table-container { background: #ffffff; border: 1px solid #e5e7eb; border-radius: 12px; overflow: hidden; }
     .custom-table { width: 100%; border-collapse: collapse; min-width: 600px; }
     .custom-table th { background: #f9fafb; padding: 14px 16px; text-align: left; font-weight: 600; color: #374151; }
     .custom-table td { padding: 14px 16px; border-top: 1px solid #e5e7eb; color: #111827; }
-    
-    /* --- Badges --- */
+
     .badge { padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 600; }
     .badge-admin { background: #dbeafe; color: #1e40af; }
     .badge-user { background: #f3f4f6; color: #374151; }
     .badge-you { font-size: 10px; background: #e0f2fe; color: #0369a1; padding: 2px 6px; border-radius: 4px; margin-left: 5px; }
 
-    /* --- Modal --- */
     .modal-overlay { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); align-items: center; justify-content: center; }
     .modal-box { background: white; padding: 24px; border-radius: 12px; width: 90%; max-width: 500px; animation: fadeIn 0.3s; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
@@ -75,7 +72,9 @@
     {{-- SEARCH --}}
     <div class="search-wrapper">
         <div class="search-box">
-            <span class="search-icon">🔍</span>
+            <span class="search-icon">
+                <img src="{{ asset('images/search.png') }}" alt="Search" class="icon-img">
+            </span>
             <input type="text" id="searchInput" class="form-control search-input" onkeyup="searchTable()" placeholder="Cari nama atau email...">
         </div>
         <span id="searchCount" style="font-size: 13px; color: #6b7280; font-weight: 500;"></span>
@@ -84,7 +83,8 @@
     {{-- FORM CREATE --}}
     <div class="form-card">
         <h3 style="margin:0 0 15px 0; border-bottom: 1px solid #f3f4f6; padding-bottom: 10px; color: #374151;">
-            ➕ Tambah Pengguna Baru
+            <img src="{{ asset('images/plus.png') }}" alt="Plus" class="icon-img" style="vertical-align:middle; margin-right:6px;">
+            Tambah Pengguna Baru
         </h3>
         <form action="{{ route('kelola-pengguna.store') }}" method="POST" class="form-grid">
             @csrf
@@ -112,6 +112,9 @@
             </div>
         </form>
     </div>
+
+    {{-- SISANYA (TABLE, MODAL, SCRIPT) TIDAK DIUBAH SAMA SEKALI --}}
+
 
     {{-- TABLE DATA --}}
     <div class="table-container">
@@ -152,11 +155,14 @@
                                     Edit
                                 </button>
 
-                                <form action="{{ route('kelola-pengguna.destroy', $user->id) }}" method="POST" onsubmit="return confirm('Yakin hapus user ini?')">
-                                    @csrf
-                                    @method('DELETE')
-                                    <button class="btn btn-danger">Hapus</button>
-                                </form>
+                                <form action="{{ route('kelola-pengguna.destroy', $user->id) }}" 
+      method="POST" 
+      class="delete-form">
+    @csrf
+    @method('DELETE')
+    <button type="submit" class="btn btn-danger">Hapus</button>
+</form>
+
                             @else
                                 <span style="color: #9ca3af; font-size: 12px;">(Sedang Login)</span>
                             @endif
@@ -211,6 +217,34 @@
                 <button type="button" onclick="closeEditModal()" class="btn btn-secondary" style="width: auto; flex:1;">Batal</button>
             </div>
         </form>
+    </div>
+</div>
+
+{{-- MODAL DELETE --}}
+<div id="deleteModal" class="modal-overlay">
+    <div class="modal-box" style="text-align:center; max-width:420px;">
+        
+        <div style="font-size:60px; margin-bottom:10px;">🗑️</div>
+
+        <h3 style="margin-bottom:10px; font-size:20px;">
+            Yakin ingin menghapus user ini?
+        </h3>
+
+        <p id="deleteUserName" style="color:#6b7280; margin-bottom:25px;"></p>
+
+        <div style="display:flex; gap:15px; justify-content:center;">
+            <button type="button" onclick="closeDeleteModal()" 
+                    class="btn btn-secondary" 
+                    style="width:120px;">
+                Cancel
+            </button>
+
+            <button type="button" id="confirmDeleteBtn" 
+                    class="btn btn-danger" 
+                    style="width:120px;">
+                Delete
+            </button>
+        </div>
     </div>
 </div>
 
@@ -292,6 +326,35 @@
             counter.innerText = "";
         }
     }
+</script>
+<script>
+let formToSubmit = null;
+
+// Tangkap semua form delete
+document.querySelectorAll('.delete-form').forEach(form => {
+    form.addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        formToSubmit = this;
+
+        let row = this.closest('tr');
+        let userName = row.querySelector('strong').innerText;
+
+        document.getElementById('deleteUserName').innerText = `"${userName}"`;
+
+        document.getElementById('deleteModal').style.display = 'flex';
+    });
+});
+
+function closeDeleteModal() {
+    document.getElementById('deleteModal').style.display = 'none';
+}
+
+document.getElementById('confirmDeleteBtn').addEventListener('click', function() {
+    if (formToSubmit) {
+        formToSubmit.submit();
+    }
+});
 </script>
 
 @endsection
